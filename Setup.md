@@ -8,18 +8,16 @@ uploader:
     linkGenerator: @application.linkGenerator
 ```
 
-{block content}
-
 # Docs
 
 * * *
 
 #### Install
-
+```
     composer require relisoft/uploader
-
+```
 #### Format settings
-
+```
     time: "H-i"
     date: "d-m-Y"
     types:
@@ -28,13 +26,13 @@ uploader:
         composite_product: App\Model\CompositeProduct
         product: App\Model\Product
         service: App\Model\Service
+```
+> You can set format for time and date which you have to set in PHP format code
 
-> > You can set format for time and date which you have to set in PHP format code
-> > 
-> > <footer class="blockquote-footer">format.neon</footer>
+> format.neon
 
 #### Size settings
-
+```
     thumb:
         width: 256
         height: 256
@@ -43,14 +41,14 @@ uploader:
         width: 512
         height: 512
         format: THUMBNAIL
+```
+> Each option mentioned here will be created when you upload images
 
-> > Each option mentioned here will be created when you upload images
-> > 
-> > <footer class="blockquote-footer">format.neon</footer>
+> format.neon
 
 #### Save settings
-
-<pre>		 `thumb:
+```
+thumb:
     folder: %wwwFolder%_%images%_%fileType%_%thumb%
     name: %actualDate%_%actualTime%_%hashName%_%ext%
     size: thumb
@@ -61,41 +59,39 @@ biggerThumb:
 full:
     folder: %wwwFolder%_%images%_%fileType%
     name: %actualDate%_%actualTime%_%hashName%_%ext%
-    size: null` 
-	</pre>
+    size: null
+```
 
 ##### Variables
-
-<pre>		 `%wwwFolder%: www folder
+```
+%wwwFolder%: www folder
 %fileType%: file type to string
 %actualDate%: actual date
 %actualTime%: actual time
 %hashName%: hash of file name (md5)
 %ext%: ext (png,jpg etc)
-_: use as glue` 
-	</pre>
+_: use as glue
+```
 
 **Example:**  
-
-    name: %actualDate%_%actualTime%_%hashName%_%ext%
-
+```
+name: %actualDate%_%actualTime%_%hashName%_%ext%
+```
 **Result:**
-
-<pre>		 `2018-07-01-22-00-smkdsanpokKSndsjkjds.png` 
-	</pre>
-
+```
+2018-07-01-22-00-smkdsanpokKSndsjkjds.png
+```
 **Example:**  
-
-    folder: %wwwDir%_%images%_%fileType%_%thumb%
-
+```
+folder: %wwwDir%_%images%_%fileType%_%thumb%
+```
 **Result:**
+```
+/www/images/workers/thumb
+```
 
-<pre>		 `/www/images/workers/thumb` 
-	</pre>
-
-> > Here you set the file type of file saving, and more precisely where to save and also its dimensions - if the null dimension will not be formatted. You can use the available values ​​to edit the name.
-> > 
-> > <footer class="blockquote-footer">save.neon</footer>
+> Here you set the file type of file saving, and more precisely where to save and also its dimensions - if the null dimension will not be formatted. You can use the available values ​​to edit the name.
+> save.neon
 
 # Single uploader
 
@@ -104,5 +100,13 @@ _: use as glue`
 # Multi uploader
 
 * * *
-
-{control dropzone} {/block} {block css} {include parent} {control dropzone:css} {/block} {block js} {include parent} {control dropzone:js} {/block}
+```
+{control dropzone}
+{block css} 
+{include parent} 
+{control dropzone:css} 
+{/block} 
+{block js} 
+{include parent}
+{control dropzone:js} 
+{/block}
