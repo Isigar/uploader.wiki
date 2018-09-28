@@ -1,6 +1,6 @@
 PHP Code:
 
-```
+```php
     protected function createComponentDropzone()
     {
         $options = $this->uploader->getOptions();
@@ -22,7 +22,7 @@ PHP Code:
 ```
 
 Options:
-```
+```php
     private $url;
     private $method;
     private $withCredentials;
